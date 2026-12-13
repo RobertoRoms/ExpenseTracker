@@ -14,5 +14,10 @@ so that I can track where my money goes each month.
   never left half-updated.
 - **`Rehydrate` for persistence.** The data layer rebuilds stored records without
   re-validating them, so tightening a rule later doesn't break reading existing data.
+- **The domain never sees plain-text passwords.** `User` only stores a password hash; the
+  password-strength policy is enforced in the Application layer right before hashing, so a raw
+  password can't leak into the domain model or the database.
+- **Emails are normalized** (trimmed, lower-cased) at creation, so uniqueness checks and login
+  are case-insensitive by construction.
 
 <!-- Pending sections: Architecture, Tech Stack, Setup, Demo Credentials, Testing (TDD), Trade-offs & Next Steps -->
