@@ -43,5 +43,12 @@ so that I can track where my money goes each month.
   An index on `(UserId, Date DESC)` backs the most common query: a user's expenses, newest first.
 - **Repository tests hit a real database.** Infrastructure tests run against an isolated
   in-memory SQLite instance per test (no mocks), because what they verify is the SQL itself.
+- **Password hashing with PBKDF2-HMAC-SHA256 from the base library** (600,000 iterations,
+  random 16-byte salt, constant-time comparison). ASP.NET Core Identity was not used because it
+  depends on Entity Framework. The algorithm and iteration count are stored with each hash, so
+  the cost can be increased later without invalidating existing passwords.
+- **Stateless JWT authentication** (HMAC-SHA256, `sub`/`email`/`jti` claims, configurable
+  expiration). The token service receives a `TimeProvider`, so expiration is unit-tested with
+  a fixed clock.
 
 <!-- Pending sections: Architecture, Tech Stack, Setup, Demo Credentials, Testing (TDD), Trade-offs & Next Steps -->
