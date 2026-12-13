@@ -32,5 +32,16 @@ so that I can track where my money goes each month.
 - **Hashing and token generation are behind interfaces** (`IPasswordHasher`, `ITokenService`).
   The Application layer defines *what* it needs; Infrastructure decides *how* (PBKDF2, JWT), and
   tests replace both with substitutes.
+- **Plain ADO.NET over SQLite (no EF, Dapper or MediatR), as required.** Every query is
+  parameterized (no string concatenation), connections are opened per operation and disposed
+  with `await using`, and mapping is explicit in each repository.
+- **Exact storage for money and dates.** SQLite has no decimal, date or GUID types, so amounts,
+  dates (`yyyy-MM-dd`) and IDs are stored as invariant-culture TEXT. This avoids
+  floating-point rounding on money, and ISO dates still sort correctly in `ORDER BY`.
+- **The database enforces integrity too.** `Email` is `UNIQUE` (a safety net behind the
+  service-level check) and `Expenses.UserId` is a foreign key with `ON DELETE CASCADE`.
+  An index on `(UserId, Date DESC)` backs the most common query: a user's expenses, newest first.
+- **Repository tests hit a real database.** Infrastructure tests run against an isolated
+  in-memory SQLite instance per test (no mocks), because what they verify is the SQL itself.
 
 <!-- Pending sections: Architecture, Tech Stack, Setup, Demo Credentials, Testing (TDD), Trade-offs & Next Steps -->
