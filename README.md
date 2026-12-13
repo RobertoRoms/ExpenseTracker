@@ -19,5 +19,13 @@ so that I can track where my money goes each month.
   password can't leak into the domain model or the database.
 - **Emails are normalized** (trimmed, lower-cased) at creation, so uniqueness checks and login
   are case-insensitive by construction.
+- **Ownership is enforced in the Application layer.** Every expense operation is scoped to the
+  authenticated user. An expense that belongs to someone else is reported as *not found*
+  (404, not 403) so its existence is never revealed.
+- **`OperationResult<T>` carries an `ErrorType`** (Validation, NotFound, Conflict,
+  Unauthorized). Use cases stay HTTP-agnostic; the API maps each error type to a status code
+  in one place.
+- **`IClock` abstraction.** The current date comes from an injected clock, so services and
+  tests never depend on the real system time.
 
 <!-- Pending sections: Architecture, Tech Stack, Setup, Demo Credentials, Testing (TDD), Trade-offs & Next Steps -->
