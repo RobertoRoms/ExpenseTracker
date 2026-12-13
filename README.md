@@ -62,5 +62,14 @@ so that I can track where my money goes each month.
 - **API tests run the real pipeline.** `WebApplicationFactory` boots the actual API (routing,
   JWT authentication, controllers, services and SQL) against an isolated in-memory database, so
   endpoint tests verify status codes, authorization and cross-user isolation end to end.
+- **Frontend: Angular with standalone components, signals and the new control flow.** State
+  lives in signals (`computed` for the filtered list and totals), with no extra state library.
+  Lazy-loaded routes are protected by functional guards, and a functional HTTP interceptor
+  attaches the JWT and logs the user out on `401`.
+- **Client validation mirrors the API rules** (required description, positive amount, no future
+  dates) for instant feedback, but the API stays the source of truth: its `ProblemDetails`
+  messages are shown to the user as-is.
+- **Dev proxy instead of hard-coded URLs.** The Angular dev server proxies `/api` to the
+  backend, so the frontend only uses relative URLs and no environment-specific configuration.
 
 <!-- Pending sections: Architecture, Tech Stack, Setup, Demo Credentials, Testing (TDD), Trade-offs & Next Steps -->

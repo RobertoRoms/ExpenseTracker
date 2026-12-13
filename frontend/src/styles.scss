@@ -1,0 +1,125 @@
+// Global design tokens and styles. Components stay lean and reuse these classes.
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2 { margin: 0 0 0.25rem; line-height: 1.2; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; }
+p { margin: 0; }
+code { font-size: 0.85em; background: #eef2ff; padding: 0.1rem 0.3rem; border-radius: 4px; }
+
+.container { max-width: 880px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+// Top bar
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar-inner {
+  max-width: 880px; margin: 0 auto; padding: 0.75rem 1rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.brand { font-weight: 700; }
+.session { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.user-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+// Cards, alerts
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.25rem;
+}
+.alert {
+  background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca;
+  border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1rem;
+}
+.empty { text-align: center; display: grid; gap: 0.25rem; }
+
+// Buttons
+.btn {
+  font: inherit; font-weight: 600; border: 1px solid transparent; border-radius: 8px;
+  padding: 0.6rem 1rem; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover:not(:disabled) { background: #f3f4f6; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+.btn-block { width: 100%; }
+.link { background: none; border: none; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+
+// Forms
+.form { display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+.form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.field { display: grid; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; }
+.field.inline { display: flex; align-items: center; gap: 0.5rem; }
+.field input, .field select {
+  font: inherit; font-weight: 400; padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border); border-radius: 8px; background: #fff; width: 100%;
+}
+.field input:focus, .field select:focus { outline: 2px solid #c7d2fe; border-color: var(--primary); }
+.field input.ng-invalid.ng-touched { border-color: var(--danger); }
+.error { color: var(--danger); font-weight: 500; }
+.actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+// Login
+.auth-page { display: grid; place-items: center; min-height: 70vh; }
+.auth-card { width: 100%; max-width: 400px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: #f3f4f6; border-radius: 8px; padding: 4px; }
+.tabs button {
+  font: inherit; font-weight: 600; border: none; background: transparent;
+  padding: 0.5rem; border-radius: 6px; cursor: pointer; color: var(--muted);
+}
+.tabs button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.demo { text-align: center; line-height: 1.6; }
+
+// Expenses page
+.page-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.25rem; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.toolbar select { width: auto; }
+.total { display: grid; justify-items: end; }
+.total strong { font-size: 1.35rem; }
+.expense-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.expense { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; }
+.expense-main { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+.expense-description { font-weight: 600; overflow-wrap: anywhere; }
+.expense-side { display: grid; justify-items: end; gap: 0.4rem; }
+.amount { font-size: 1.05rem; white-space: nowrap; }
+.row-actions { display: flex; gap: 0.4rem; }
+
+.badge {
+  font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px;
+  background: #eef2ff; color: var(--primary); white-space: nowrap;
+}
+.badge[data-category='Food'] { background: #ecfdf5; color: #047857; }
+.badge[data-category='Transport'] { background: #eff6ff; color: #1d4ed8; }
+.badge[data-category='Housing'] { background: #fff7ed; color: #c2410c; }
+.badge[data-category='Entertainment'] { background: #fdf4ff; color: #a21caf; }
+.badge[data-category='Health'] { background: #fef2f2; color: #b91c1c; }
+.badge[data-category='Other'] { background: #f3f4f6; color: #374151; }
+
+// Responsive: stack layouts on small screens
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+  .page-header, .toolbar { flex-direction: column; align-items: stretch; }
+  .total { justify-items: start; }
+  .expense { flex-direction: column; align-items: stretch; }
+  .expense-side { justify-items: stretch; grid-template-columns: 1fr auto; align-items: center; }
+  .user-email { display: none; }
+}

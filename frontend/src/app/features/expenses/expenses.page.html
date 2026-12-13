@@ -1,0 +1,79 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>My expenses</h1>
+      <p class="muted">Track where your money goes.</p>
+    </div>
+    @if (!formOpen()) {
+      <button type="button" class="btn btn-primary" (click)="openCreate()">+ New expense</button>
+    }
+  </header>
+
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  }
+
+  @if (formOpen()) {
+    <app-expense-form
+      [expense]="editing()"
+      [busy]="saving()"
+      (saved)="save($event)"
+      (cancelled)="closeForm()"
+    />
+  }
+
+  <div class="toolbar">
+    <label class="field inline">
+      <span>Category</span>
+      <select [value]="filter()" (change)="setFilter($any($event.target).value)">
+        <option value="All">All</option>
+        @for (category of categories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="total" aria-live="polite">
+      <span class="muted">Total</span>
+      <strong data-testid="total">{{ total() | currency }}</strong>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Loading…</p>
+  } @else if (visibleExpenses().length === 0) {
+    <div class="card empty">
+      <p>No expenses yet.</p>
+      <p class="muted">Add your first one with “New expense”.</p>
+    </div>
+  } @else {
+    <ul class="expense-list">
+      @for (expense of visibleExpenses(); track expense.id) {
+        <li class="card expense">
+          <div class="expense-main">
+            <span class="badge" [attr.data-category]="expense.category">{{ expense.category }}</span>
+            <div>
+              <p class="expense-description">{{ expense.description }}</p>
+              <p class="muted small">{{ expense.date | date: 'mediumDate' }}</p>
+            </div>
+          </div>
+          <div class="expense-side">
+            <strong class="amount">{{ expense.amount | currency }}</strong>
+            <div class="row-actions">
+              <button type="button" class="btn btn-ghost btn-sm" (click)="openEdit(expense)">Edit</button>
+              <button
+                type="button"
+                class="btn btn-sm"
+                [class.btn-danger]="pendingDeleteId() === expense.id"
+                [class.btn-ghost]="pendingDeleteId() !== expense.id"
+                (click)="remove(expense)"
+              >
+                {{ pendingDeleteId() === expense.id ? 'Confirm delete' : 'Delete' }}
+              </button>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>
