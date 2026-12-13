@@ -27,5 +27,10 @@ so that I can track where my money goes each month.
   in one place.
 - **`IClock` abstraction.** The current date comes from an injected clock, so services and
   tests never depend on the real system time.
+- **No account enumeration on login.** An unknown email and a wrong password return the exact
+  same `401` message, so the API never reveals which emails are registered.
+- **Hashing and token generation are behind interfaces** (`IPasswordHasher`, `ITokenService`).
+  The Application layer defines *what* it needs; Infrastructure decides *how* (PBKDF2, JWT), and
+  tests replace both with substitutes.
 
 <!-- Pending sections: Architecture, Tech Stack, Setup, Demo Credentials, Testing (TDD), Trade-offs & Next Steps -->
