@@ -1,0 +1,18 @@
+# Expense Tracker
+
+## User Story
+As a registered user, I want to record my expenses (description, amount, category and date)
+so that I can track where my money goes each month.
+
+## Design Decisions
+- **Domain rules live in the entity.** `Expense.Create` and `Expense.Update` validate every
+  business rule and return a `Result<T>` instead of throwing, so the API can map failures to
+  400 responses without exception-driven flow.
+- **`today` is injected, not read from the clock.** This keeps the "date cannot be in the
+  future" rule deterministic and testable.
+- **`Update` is all-or-nothing.** If validation fails, no field changes, so the entity is
+  never left half-updated.
+- **`Rehydrate` for persistence.** The data layer rebuilds stored records without
+  re-validating them, so tightening a rule later doesn't break reading existing data.
+
+<!-- Pending sections: Architecture, Tech Stack, Setup, Demo Credentials, Testing (TDD), Trade-offs & Next Steps -->
