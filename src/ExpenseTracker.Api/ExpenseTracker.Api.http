@@ -1,6 +1,45 @@
-@ExpenseTracker.Api_HostAddress = http://localhost:5145
+@host = http://localhost:5145
 
-GET {{ExpenseTracker.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Public endpoint (no token)
+GET {{host}}/api/auth/public
 
-###
+### Register a new user
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "new.user@example.com",
+  "password": "Password123"
+}
+
+### Log in with the seeded demo user
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@expensetracker.dev",
+  "password": "Demo1234"
+}
+
+@token = {{login.response.body.$.accessToken}}
+
+### Protected endpoint (requires the token)
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### List my expenses
+GET {{host}}/api/expenses
+Authorization: Bearer {{token}}
+
+### Create an expense
+POST {{host}}/api/expenses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "description": "Lunch",
+  "amount": 150.50,
+  "category": "Food",
+  "date": "2026-12-12"
+}

@@ -50,5 +50,17 @@ so that I can track where my money goes each month.
 - **Stateless JWT authentication** (HMAC-SHA256, `sub`/`email`/`jti` claims, configurable
   expiration). The token service receives a `TimeProvider`, so expiration is unit-tested with
   a fixed clock.
+- **Thin controllers.** Controllers only translate HTTP to use cases and back. A single
+  extension maps each `ErrorType` to an RFC 7807 `ProblemDetails` response (400/401/404/409).
+- **One composition root.** All wiring lives in `ServiceCollectionExtensions`, the only class
+  that knows every layer. Settings are read lazily so integration tests can swap the database
+  and JWT configuration without touching production code.
+- **Fail fast on bad configuration.** JWT options are validated on startup (issuer, audience,
+  key of at least 32 bytes). Only `appsettings.Development.json` contains a signing key, so a
+  production deployment refuses to start until a real key is provided (e.g. via the
+  `Jwt__SigningKey` environment variable).
+- **API tests run the real pipeline.** `WebApplicationFactory` boots the actual API (routing,
+  JWT authentication, controllers, services and SQL) against an isolated in-memory database, so
+  endpoint tests verify status codes, authorization and cross-user isolation end to end.
 
 <!-- Pending sections: Architecture, Tech Stack, Setup, Demo Credentials, Testing (TDD), Trade-offs & Next Steps -->
