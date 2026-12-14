@@ -59,14 +59,14 @@ endpoint (Visual Studio / VS Code REST Client).
 ## Architecture
 
 ```mermaid
-flowchart LR
-    UI["Angular SPA<br/>(frontend/)"] -->|HTTP + JWT| API
+graph LR
+    UI[Angular SPA] -->|HTTP with JWT| API
     subgraph Backend
-        API["Api<br/>controllers, auth, composition root"] --> APP["Application<br/>use cases, ports, DTOs"]
-        INF["Infrastructure<br/>ADO.NET repositories, PBKDF2, JWT"] --> APP
-        APP --> DOM["Domain<br/>entities and business rules"]
+        API[Api] --> APP[Application]
+        INF[Infrastructure] --> APP
+        APP --> DOM[Domain]
     end
-    INF --> DB[("SQLite")]
+    INF --> DB[(SQLite)]
 ```
 
 Dependencies point inwards and are enforced by project references: **Domain** depends on
